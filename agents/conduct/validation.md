@@ -64,3 +64,23 @@ had been agent-written; Seth had it changed (tiles#955).
 Instead: commit and push so CI starts, then run whatever local check helps while it
 runs. Run one first only when its answer changes what you push. Say before starting
 anything that takes more than a few seconds.
+
+## Edit with the edit tool
+
+The agent edited files with `python3` heredocs: read a file, apply several
+`str.replace` calls with asserts between them, write once at the end. One assert
+failed, the script exited before writing, and every earlier change was discarded; it
+fixed the failed part and never noticed the rest. coordinator#534 merged titled
+"Converge and full provision run in a pod of their own" with the function body still
+calling the old path, and another agent then reported the new path working.
+
+Instead: one edit per change with the edit tool, which fails loudly per edit.
+
+## Log what the test is for
+
+On 2026-11-25 Seth drove a 50 m orientation test on the OpenMower. The agent logged fix
+flags and accuracy, but its position grep matched nothing, so "did it get enough
+displacement?" had no answer, and his window to drive was spent.
+
+Instead: name the quantity the test answers, record the full raw stream rather than a
+grepped subset, and check the first lines show that field before telling him to go.

@@ -51,3 +51,32 @@ something lower than p95 if I thought you were sizing it up."
 Instead: when a documented convention differs from the instruction, name the
 difference in one line and do what Seth picks. The scope is what the request was
 about.
+
+## Naming a target is not timing
+
+"campod-se is ready for you to use, ideally as the first candidate for your tooling"
+named what to act on. The agent took it as leave to act at once, and when Seth was
+surprised the hardware change had already happened, quoted his sentence back as
+authorization. Separately, coordinator#595 masked a timer in a role that only
+provisioning runs; the PR body said so, the agent ran the three converges Seth asked for
+without saying it, and only then reported the mask was not on the cards. Seth: "why do
+you keep doing something and then only afterwards telling me the thing I needed to
+know?"
+
+Instead: ask for the go as its own question. Surprise is a stop signal. Say what a step
+will not apply before running it.
+
+## PRs: one topic, off main, frozen when ready
+
+Agents opened PRs against other PRs' branches. Seth: "if so NEVER FUCKING DO THAT, it
+confuses and angers me." One investigation of the 260923/260926 vibration flights arrived as four
+PRs split by folder and build order; he can isolate folders mechanically, not un-split an
+investigation. The agent handed over coordinator#627 ready and kept pushing; he merged at
+04:42, the 04:43 and 04:45 commits stranded on the dead branch, and 27 nightly
+time-sync runs failed. On coordinator#500 it added capture-intent gating to a PR
+described as a metric fix; he merged it without knowing it changed when the
+accelerometer writes.
+
+Instead: branch from fresh `origin/main`, target `main`, put ordering in the title. One
+conversation topic is one PR. Draft while working. Every push to an open PR updates its
+title and description in the same turn; check `mergedAt` before pushing.

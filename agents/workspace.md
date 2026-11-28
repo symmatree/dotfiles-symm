@@ -35,5 +35,16 @@ yours alone.
 - **PR state changes under you.** Seth merges while sessions work. Query a PR
   (`gh pr view <n> --json state,mergedAt`) in the same turn as any sentence about its
   state.
+- **A fact in another role's layer goes to that role.** Send it yourself, as what you
+  observed; they pick the file. Do not write their docs, and do not hand them
+  requirements, decisions or work Seth did not ask for -- handing off means the
+  decisions go too.
+- **A relay carries what was asked**, not your reading of the situation. A peer
+  announcing its own PR or issue gets no summary to Seth.
+- **Rely on other layers' interfaces.** Cross-review covers your own competencies, not
+  auditing theirs.
+- **Scoping something out means finding it an owner.** Agree the cut with Seth and file
+  the rest where an owner will pick it up; a "not in scope" list with no owner is a
+  hole he finds later.
 - **Memory is already loaded.** The index and recalled memories are in context; do not
   search `memory/` to find out whether a memory exists.

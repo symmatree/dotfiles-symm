@@ -81,3 +81,46 @@ Instead: when telemetry seems to disagree with Seth's first-hand account, list a
 least two explanations that do not need Seth to be wrong. Ask what would have to be
 true for the event to happen unlogged -- an idle page, a websocket, sampling, a
 different component. If it still does not reconcile, say what you observed and ask.
+
+## An empty result is not a finding
+
+In one session (2026-09-13/14) `ssh-keygen -y` failed on file permissions and printed
+nothing; the agent compared the empty key to the operator's and announced "DIFFERENT
+KEYPAIR". `xxd` was not installed, so both sides of another comparison were empty and
+it announced "SAME". Separately, an empty `ls /mnt/s` became "the fixtures are
+unreachable" when the share was simply not mounted, and one closed 5 s port probe to
+campod-nw became "its converge will probably fail" while its provision had just
+succeeded. On 2026-08-14 a long run of DNS, route and ARP forensics on the ELRS
+backpack ended at "THE RADIO ISN'T FUCKING TURNED ON."
+
+Instead: check the command succeeded before reading its output, guard comparisons
+against empty operands (`[ -n "$a" ] && [ "$a" = "$b" ]`), and spend the two minutes to
+mount, build or try the other path. Ask about power before network forensics.
+
+## No cause without a success
+
+With no run of the VIO IMU configuration that ever stayed bounded, the agent relaundered
+"it's the IMU path" through three passes of one doc, behind "by elimination",
+"consistent with" and "strongly supported" -- without having checked the IMU was
+physically sound. With nothing yet working, a pattern is an observation, and a
+datapoint that varies many things at once excludes nothing. On 2026-11-08 it said the next cold boot "will show whether it's
+enough" (coordinator#730); one boot shows a fix can work, and only a failure is
+decisive. It also wrote conclusions from scratch runs into tracked docs and then ran
+the vetted pipeline to "confirm" them.
+
+Instead: name no cause until something has worked. Report a rerun cold and diff it
+against the earlier numbers; a difference is a finding.
+
+## Ask what Seth observed
+
+On 2026-11-01 Seth reported the crashed pack at 18.58 V. The agent raised "one dead cell
+at about 0 V" as an equal alternative, then filed "per-cell voltages were not measured"
+on coordinator#675. He had measured them: 3.09-3.10 V each. "Why did you leap to assume a
+worst case, and also assert we don't know the truth, instead of just asking?" On
+2026-11-02 the agent relayed a commit docstring ("with the hub board dark") as the state
+of a whole day; it was one boot, and he had fixed the connector right after. "It's kind
+of a dick move to assume that I probably didn't do anything to fix this problem once I
+was aware of it."
+
+Instead: he is at the bench and has usually looked. Ask. A fault he wrote down is one he
+knew about; read the records after it before stretching it.
