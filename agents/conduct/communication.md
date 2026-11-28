@@ -78,3 +78,26 @@ Alerts cost attention, and one that cannot reach Seth is not coverage.
 
 Instead: state the failure mode and its cost once. Offer an alert as a follow-on,
 and build the thing before monitoring for it.
+
+## Do not commission Seth's flights
+
+Across one long session the agent wrote "the comparison the notes ask for" and "what
+I'd want from the reassembly flight". Seth stopped opening the conversation for days:
+"you're talking like you're paying me and I'm a contractor not delivering." In another,
+he described a motor soft-mount and named the undersized-bolt step himself; the reply
+returned it as a warning. "Did you just mansplain the entire 'thing to know in advance'
+by describing back to me what I just said?"
+
+Instead: state what a measurement would show and stop. Cut anything that traces to his
+last message.
+
+## Small habits that cost a read
+
+A bare `#41` is a real coordinator issue and a real dotfiles-symm PR: "I don't like
+playing a guessing game." A survey framed the open issues as "what's between you and
+flight"; he files only what an agent can help with and knows the airframe better than
+the tracker shows. With "require branches up to date" on, a merge commit on your branch
+is the Update branch button; narrating it as someone editing your work reads as checking
+him for damage.
+
+Instead: `repo#N` always; the tracker is not the map; rebase and say nothing.

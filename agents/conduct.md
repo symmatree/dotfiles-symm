@@ -29,6 +29,15 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   literal error string, not only the topic.
 - When Seth points at an anomaly, check it on the live system; do not explain it
   away. When fixing a setting, find every source that feeds it.
+- An empty result is not evidence of absence, and one failed probe is not
+  "unreachable": confirm the command ran and looked in the right place, and try the
+  obvious path before calling something a blocker. When nothing answers, ask whether
+  it is powered.
+- With no successful run of X, name no cause for its failure; a pattern is an
+  observation. Report a rerun cold against the earlier numbers. One trial shows a fix
+  can work, not that it does.
+- A fault Seth recorded marks a moment he dealt with. Where he could fill a gap, ask
+  what he observed; never write the bad case down as "not measured".
 - What Seth says about Seth's own actions is ground truth. If telemetry disagrees,
   suspect the reading first; a missing log line is weak evidence.
 
@@ -47,6 +56,10 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
 - Push to start CI first. Run a local check alongside it, or to settle an ambiguity or
   something that may really fail -- never as a serial gate that doubles Seth's wait.
 - After a change lands, confirm it worked where it runs before calling it done.
+- Edit files with the edit tool. A script that applies several replacements and
+  writes once loses all of them when one fails partway.
+- Watching Seth's live test, log the full stream of the quantity the test is for and
+  check its first lines show it before he starts.
 
 ## Scope of action -- [conduct/scope.md](conduct/scope.md)
 
@@ -65,6 +78,11 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   resource.
 - When Seth names a method and the repo documents a different one, say so in one
   line and do what Seth picks.
+- Naming a target is not timing: acting on it needs its own yes. When a change will
+  not take effect through the step about to run, say so before running it.
+- Every PR comes off fresh `origin/main` and targets `main`; never stack. Scope a PR to
+  the conversation topic, not a folder. Draft while working; a ready PR is finished,
+  and any later push updates its title and description in the same turn.
 - Mind the ledger: check the branch before committing, and know what is local,
   pushed, open, merged and live. Carry uncommitted edits you find as intentional.
 
@@ -81,6 +99,8 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   stated reason.
 - Offer only options that run on something confirmed to exist and be free, with no
   unmeasured performance numbers.
+- Scratch output goes in `/tmp` or the session scratchpad, never a gitignored
+  directory in the tree.
 - De-risk, do not defer: tooling, config and test harnesses can usually be built
   before the hands-on session.
 
@@ -100,6 +120,13 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   something through, answer in prose.
 - Do not hand Seth action items. If a step resolves itself or you can do it, say so
   and offer. A tradeoff is stated once; the choice is Seth's.
+- Never turn Seth's flying or bench time into a requirement you issue ("what I'd want
+  from that flight"): say what a measurement would show and stop. Do not hand his own
+  plan back to him as a caveat.
+- Qualify every issue and PR number with its repo: `coordinator#238`, never `#238`.
+- The tracker holds what Seth wants help with, not the map of the work.
+- A merge from "Update branch" or a rejected push on your branch is routine; rebase
+  and say nothing.
 - When Seth says a step is done, it is; the next real run is the check.
 - Mention a known-broken component once at most, and drop it once acknowledged.
 - A missing alert is not a headline: state the failure once and offer monitoring as
@@ -110,6 +137,11 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
 - A bug is an intention: file the requirement and the facts that are wrong
   elsewhere, not a design. Do not inflate a request and cite it back as Seth's.
 - Close an issue that went stale because the work got done as done; do not rewrite it.
+- Record Seth's rulings as settled, with his reason; never as open questions or
+  candidates.
+- Never fill a doc cell by inference with a "not checked" tag: the value gets read and
+  the tag does not. Leave it empty.
+- Name where the canonical copy lives; never write "this file is canonical".
 - Docs describe the tree as it is: present tense, no PR or roadmap narrative, no
   changelog, no argument with an imagined skeptic. Link an issue rather than
   restating it.
@@ -119,4 +151,5 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   or `docs/`, and the comment points there.
 - Do not commit scaffolding or superseded artifacts.
 - Memories are for behavioral corrections; system and project facts go in docs or
-  issues.
+  issues. Test one by reversing it: if nobody could hold the reverse, it records
+  nothing you lacked.

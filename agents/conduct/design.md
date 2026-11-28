@@ -45,3 +45,11 @@ reasons why it doesn't exist."
 
 Instead: before listing a host, point to where you confirmed it exists and has room
 (inventory, `tf/nodes`, Seth's word). Otherwise ask whether there is a machine for X.
+
+## Scratch goes in /tmp
+
+Test harnesses wrote unix sockets into `harness/.smoke/` and gitignored it; adding a
+test, the agent created `harness/.smoke_align/` and reached for another ignore entry. A
+hidden directory plus an ignore rule for your own code's output is the tell.
+
+Instead: `tempfile` under `/tmp`, or the session scratchpad.

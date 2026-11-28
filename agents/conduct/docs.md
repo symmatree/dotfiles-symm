@@ -35,3 +35,32 @@ frontend discovers the backend"). Do not write global intent -- why this package
 which incident, proof the conclusion was right -- which is usually invented for lack
 of asking. In tiles#758, `charts/cilium/application.yaml` got twelve lines reciting a
 202/202 key measurement where one sentence of mechanism was the fact.
+
+## Rulings are settled
+
+An agent took every idea Seth would not buy and filed them in coordinator issues as
+"open questions": an SD-versus-SSD escape hatch, "the pod may split into its own repo
+later", a systemd fallback. "It looks like an agent took every idea I wouldn't buy, and
+stuck them into a bug as 'open questions' instead of accepting guidance."
+
+Instead: write his ruling in as decided, with his reason.
+
+## An unchecked cell is an unknown cell
+
+`dc88dce` added an "AM32 configurator order" column to the motor table in coordinator's
+`docs/rekon10/ardupilot.md`, derived it wrongly, tagged it unchecked, and cited an older
+note that said the opposite and was right. On 2026-11-25 an agent quoted the column as
+fact and Seth reversed the wrong motor.
+
+Instead: leave the cell empty, or fill it from a check.
+
+## Name the canonical location
+
+"This file is the canonical copy" is copied with the file, so every copy claims it.
+Instead: on the source, name where it lives; on each copy, point back to that location.
+
+## Reverse a memory to test it
+
+Seth's test: if the reverse of a memory is a position nobody could hold -- "don't read the
+current understanding before changing it" -- the memory records nothing you lacked. You
+knew it, and the failure was not thinking critically, which a rule does not fix.
