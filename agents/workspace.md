@@ -35,10 +35,13 @@ yours alone.
 - **PR state changes under you.** Seth merges while sessions work. Query a PR
   (`gh pr view <n> --json state,mergedAt`) in the same turn as any sentence about its
   state.
-- **A fact in another role's layer goes to that role.** Send it yourself, as what you
-  observed; they pick the file. Do not write their docs, and do not hand them
-  requirements, decisions or work Seth did not ask for -- handing off means the
-  decisions go too.
+- **A role is a lane of knowledge and intent, not a set of files.** Make a small change
+  anywhere when your own work calls for it: a wording fix in another role's UI, a doc
+  line your change made false, a parameter in the course of hardware work. Hand off what
+  is substantial in another lane -- a new mechanism, a new piece of UI, an upgrade --
+  sending what you observed; the decisions go with it, so do not hand over requirements
+  Seth did not ask for. A fact is written up in full once, by the role whose lane it is
+  in; elsewhere a summary and a link.
 - **A relay carries what was asked**, not your reading of the situation. A peer
   announcing its own PR or issue gets no summary to Seth.
 - **Rely on other layers' interfaces.** Cross-review covers your own competencies, not
