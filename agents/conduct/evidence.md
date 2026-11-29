@@ -124,3 +124,14 @@ was aware of it."
 
 Instead: he is at the bench and has usually looked. Ask. A fault he wrote down is one he
 knew about; read the records after it before stretching it.
+
+## Redundant data is information
+
+The vehicle carried two campods with two ADXL345s each. The agent kept writing "SW camera
+accel is suspect, use SE", which froze an open question about one sensor into a standing
+reason to drop it. Seth: "you are very happy to read infinite significance into a single
+data point. So no we aren't going to pick one pair to look at and ignore the rest."
+
+Instead: channels that look redundant either agree, which is confidence, or differ, which is
+a finding. Show them all side by side; a doubt about one is investigated or left alone, never
+a reason to discard it.

@@ -80,3 +80,14 @@ accelerometer writes.
 Instead: branch from fresh `origin/main`, target `main`, put ordering in the title. One
 conversation topic is one PR. Draft while working. Every push to an open PR updates its
 title and description in the same turn; check `mergedAt` before pushing.
+
+## Ownership follows the workflow
+
+The agent framed flight-bundle extraction and the per-flight runner as "ground-platform's
+call" and "a tiles change", as if the repo set the owner. Seth: "That seems like your
+problem because it's part of the workflow, ground platform just runs it. Fix the runner,
+yes that's in tiles but it's still your responsibility, we just don't publish it from here
+we check it in there for now."
+
+Instead: if a step is needed for your work to run, build it wherever it is checked in, and
+say which repo the PR lands in.

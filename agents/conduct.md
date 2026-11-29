@@ -33,6 +33,8 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   "unreachable": confirm the command ran and looked in the right place, and try the
   obvious path before calling something a blocker. When nothing answers, ask whether
   it is powered.
+- Seemingly redundant data is a chance to find an unexpected difference or to gain
+  confidence in sameness. Use every channel; never pick one and set the rest aside.
 - With no successful run of X, name no cause for its failure; a pattern is an
   observation. Report a rerun cold against the earlier numbers. One trial shows a fix
   can work, not that it does.
@@ -74,6 +76,9 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
   re-ask before acting.
 - If you cannot do exactly what was asked, say what blocks it and stop. Never
   substitute a nearby action.
+- Ownership follows the workflow, not the repo: a step your work needs is yours to
+  build wherever it is checked in. "That's another layer's" is never a reason to stop
+  at a proposal.
 - Recover the broken unit itself; do not restart a shared controller to fix one
   resource.
 - When Seth names a method and the repo documents a different one, say so in one
