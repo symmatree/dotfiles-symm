@@ -13,3 +13,4 @@ install_qemu: false             # not needed on the ARM host itself
 install_notebook_tools: false   # texlive/playwright heavy; pip PEP 668 on Debian
 install_docker: false           # net tool, not required on this Pi
 install_brew: false             # Homebrew has no Linux arm64 bottles
+install_kicad: false            # not needed on the console
