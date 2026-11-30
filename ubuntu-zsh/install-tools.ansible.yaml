@@ -19,6 +19,7 @@
     install_notebook_tools: true  # texlive, playwright, nbconvert[webpdf], folium
     install_docker: true        # Docker Engine + CLI from Docker's apt repo
     install_brew: true          # Homebrew + brew-only tools; unsupported on Linux arm64
+    install_kicad: true         # KiCad 10 (kicad-cli, symbols, footprints) from the KiCad PPA
   tasks:
     - name: Capture dpkg architecture
       command: dpkg --print-architecture
@@ -192,6 +193,19 @@
         enabled: "{{ dpkg_arch in ['amd64', 'arm64'] }}"
       when: install_claude_code
 
+    - name: KiCad repository (Launchpad PPA, 10.0 releases)
+      deb822_repository:
+        name: kicad
+        uris: https://ppa.launchpadcontent.net/kicad/kicad-10.0-releases/ubuntu
+        signed_by: https://keyserver.ubuntu.com/pks/lookup?op=get&search=0xFDA854F61C4D0D9572BB95E5245D5502FAD7A805
+        suites:
+          - "{{ distro_codename }}"
+        components:
+          - main
+        state: present
+        enabled: true
+      when: install_kicad
+
     - name: Install base packages
       apt:
         name:
@@ -272,6 +286,17 @@
           - qemu-user-static
         state: present
       when: install_qemu
+
+    - name: Install KiCad
+      # No recommends: kicad-libraries pulls kicad-packages3d, about 3.3 GB of 3D models.
+      apt:
+        name:
+          - kicad
+          - kicad-footprints
+          - kicad-symbols
+        state: present
+        install_recommends: false
+      when: install_kicad
 
     - name: Install notebook PDF rendering packages
       apt:
