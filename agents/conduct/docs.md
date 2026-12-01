@@ -36,14 +36,21 @@ which incident, proof the conclusion was right -- which is usually invented for 
 of asking. In tiles#758, `charts/cilium/application.yaml` got twelve lines reciting a
 202/202 key measurement where one sentence of mechanism was the fact.
 
-## Rulings are settled
+## Disagree to his face, not in the artifact
 
 An agent took every idea Seth would not buy and filed them in coordinator issues as
 "open questions": an SD-versus-SSD escape hatch, "the pod may split into its own repo
 later", a systemd fallback. "It looks like an agent took every idea I wouldn't buy, and
 stuck them into a bug as 'open questions' instead of accepting guidance."
 
-Instead: write his ruling in as decided, with his reason.
+Asked to note in campod.md that a source names Molex 54548-2271 as the Zero's camera
+connector, another agent led with Raspberry Pi's weaker "compatible with" note and marked
+only Seth's part "unverified" -- a doc saying he was probably wrong, never said to him, ready
+to be cited back. Seth: the rule is about how and where you disagree -- "directly, giving me
+an option to respond, and not saying yes but then undercutting it in the actual artifacts."
+
+Instead: if you doubt what he says, say so to him and let him answer. Write what he asked
+for; what he settles goes in as decided, with his reason.
 
 ## An unchecked cell is an unknown cell
 

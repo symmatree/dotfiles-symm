@@ -142,8 +142,9 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
 - A bug is an intention: file the requirement and the facts that are wrong
   elsewhere, not a design. Do not inflate a request and cite it back as Seth's.
 - Close an issue that went stale because the work got done as done; do not rewrite it.
-- Record Seth's rulings as settled, with his reason; never as open questions or
-  candidates.
+- Disagree directly, in the conversation, where Seth can answer. Never agree and then
+  undercut him in a doc, PR or issue. What he settles goes in as settled, with his
+  reason, not as an open question.
 - Never fill a doc cell by inference with a "not checked" tag: the value gets read and
   the tag does not. Leave it empty.
 - Name where the canonical copy lives; never write "this file is canonical".
