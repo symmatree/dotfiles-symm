@@ -33,11 +33,11 @@ settled as it comes up. A rampod has one ADXL345, on CS0.
 Seth, 2026-10-21: the vendor kernel, at least until it causes a problem. The reason is the
 cameras. Measured from the two published images' `/boot/config-*`:
 
-| | vendor 6.1.115 | current (mainline) 6.18.44 |
+| | vendor 6.1.172 | current (mainline) 6.18.44 |
 |---|---|---|
 | `VIDEO_ROCKCHIP_CIF` (MIPI capture) | y | absent |
 | `VIDEO_ROCKCHIP_ISP` (Rockchip ISP) | y | absent |
-| `VIDEO_IMX708` | **not set** | absent |
+| `VIDEO_IMX708` | y | absent |
 | `VIDEO_IMX219`, `VIDEO_OV5647` | y, y | m, m |
 | `USB_VIDEO_CLASS` (UVC) | y | m |
 
@@ -47,9 +47,9 @@ works on it. The vendor kernel has both, and the board's camera pipeline is in i
 The cost: it is Rockchip's 6.1 tree, so its device-tree node names and spidev compatible
 (`rockchip,spidev`) are vendor-shaped, and upstream fixes reach it later (inferred).
 
-The other things this layer depends on are built in vendor 6.1.115 (measured):
+The other things this layer depends on are built in vendor 6.1.172 (measured):
 
-| option | vendor 6.1.115 |
+| option | vendor 6.1.172 |
 |---|---|
 | `BTRFS_FS` | m |
 | `PPS_CLIENT_GPIO` | m |
@@ -62,12 +62,11 @@ The other things this layer depends on are built in vendor 6.1.115 (measured):
 | `DW_WATCHDOG` | y |
 | `CMA_SIZE_MBYTES` | 16 (`armbianEnv.txt` passes `cma=256M`) |
 
-**IMX708 needs a build.** Read: the driver (`drivers/media/i2c/imx708.c`, plus the `dw9807`
+**IMX708 is built in.** Read: the driver (`drivers/media/i2c/imx708.c`, plus the `dw9807`
 focus-motor regulator) was merged into Armbian's vendor branch `rk-6.1-rkr5.1` on 2026-03-25
-([armbian/linux-rockchip#457](https://github.com/armbian/linux-rockchip/pull/457)). Measured:
-the published image has it `# CONFIG_VIDEO_IMX708 is not set`. So the image has to carry
-either a kernel built with it on, or that one module built against the image's kernel. Open:
-which; both happen in CI.
+([armbian/linux-rockchip#457](https://github.com/armbian/linux-rockchip/pull/457)). Measured,
+26.11.3: `CONFIG_VIDEO_IMX708=y` and `CONFIG_REGULATOR_DW9807=y`, and `modules.builtin` lists
+both. The build checks `modules.builtin` for it.
 
 ## What the hardware gives us
 
@@ -198,9 +197,10 @@ cap on usbfs transfer memory, not a reservation. `roles/blackfly.env` raises it 
 
 ## The OS image
 
-**Base: Armbian 26.8.1, trixie, minimal, vendor kernel 6.1.115-vendor-rk35xx** (measured:
-`/etc/armbian-release` `VERSION=26.8.1`, `BOARD=radxa-zero3`; `/boot` dated 2026-08-12). It
-boots mainline U-Boot 2025.10 (measured, the loader's version string), as the `current` image
+**Base: Armbian 26.11.3, trixie, minimal, vendor kernel 6.1.172-vendor-rk35xx** (measured:
+`/etc/armbian-release` `VERSION=26.11.3`, `BOARD=radxa-zero3`; the kernel dated 2026-11-24).
+Armbian's archive keeps only the current release. It boots mainline U-Boot 2025.10 (measured,
+the loader's version string, built 2026-11-13), as the `current` image
 does, because the board config switches every branch to it. The device tree is
 `rockchip/rk3566-radxa-zero3.dtb` (measured, `fdtfile=` in `armbianEnv.txt`).
 
@@ -295,7 +295,7 @@ stock U-Boot contains `fatload` and `ext4load` and the string `btrfs` zero times
 11. **Packages:** the same `APT_INSTALL` as the campod role. `btrfs-progs` is already present
     (measured). This role has no `raspi-config` cascade to guard, but the purge simulation
     carries over as is.
-12. **IMX708:** the kernel or module build above.
+12. **IMX708:** built into the kernel; the build checks `modules.builtin`.
 
 ### What carries over, and what does not
 

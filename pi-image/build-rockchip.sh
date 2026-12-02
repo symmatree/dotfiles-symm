@@ -27,26 +27,21 @@
 set -euo pipefail
 
 # ---- pinned upstream image ---------------------------------------------------
-# Armbian 26.8.1, trixie, minimal, vendor kernel 6.1.115-vendor-rk35xx. The sha
+# Armbian 26.11.3, trixie, minimal, vendor kernel 6.1.172-vendor-rk35xx. The sha
 # is the one Armbian publishes beside the image (.sha). To bump: URL and sha
 # together, then re-check KVER and the overlay names below against the new
 # image.
-ARMBIAN_URL="https://dl.armbian.com/radxa-zero3/archive/Armbian_26.8.1_Radxa-zero3_trixie_vendor_6.1.115_minimal.img.xz"
-ARMBIAN_SHA256="e78de9cb4b2d8ff1710c65c509d08faef1ba88c07fc3276b9dd637597e8234e8"
-# The kernel that image carries. Its headers ship in the image (the WiFi DKMS
-# needs them), which is what lets the IMX708 module be built here.
-KVER="6.1.115-vendor-rk35xx"
+#
+# Armbian's archive keeps only the current release, so this URL stops resolving
+# at the next one. The mirror is one of Armbian's own; dl.armbian.com redirects to
+# its mirrors and serves the same path.
+ARMBIAN_URL="https://mirrors.dotsrc.org/armbian-dl/radxa-zero3/archive/Armbian_26.11.3_Radxa-zero3_trixie_vendor_6.1.172_minimal.img.xz"
+ARMBIAN_SHA256="47852380cce53eb0c57df8359ccc8489a99f6ecf6a738c0926c1f4fa86c8ad00"
+# The kernel that image carries. It builds the IMX708 driver in
+# (CONFIG_VIDEO_IMX708=y), so nothing is compiled for the camera here.
+KVER="6.1.172-vendor-rk35xx"
 # The board's device tree in that image (armbianEnv.txt fdtfile=).
 FDTFILE="rockchip/rk3566-radxa-zero3.dtb"
-
-# ---- IMX708 sensor driver ----------------------------------------------------
-# In Armbian's vendor kernel tree (armbian/linux-rockchip#457, merged
-# 2026-03-25 into rk-6.1-rkr5.1) but not enabled in the published image:
-# `# CONFIG_VIDEO_IMX708 is not set`. Built here as one out-of-tree module
-# against the image's own headers. The commit is the merge on that branch, the
-# last one to touch the file; the sha pins the file itself.
-IMX708_URL="https://raw.githubusercontent.com/armbian/linux-rockchip/ecbcd280793665594bffc5f9d07a0d673c3e41ad/drivers/media/i2c/imx708.c"
-IMX708_SHA256="bfc17a23f88f2157ec9078d39f47492b71320c0939ba1dab1ee04d700bf714d5"
 
 # ---- paths and role ----------------------------------------------------------
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
@@ -167,8 +162,8 @@ extract_source() {
 	losetup -d "$SRC_LOOP"
 	SRC_LOOP=""
 
-	[ -d "$ROOTFS/usr/src/linux-headers-$KVER" ] || {
-		echo "!! no headers for $KVER in the image -- KVER is stale" >&2
+	[ -d "$ROOTFS/lib/modules/$KVER" ] || {
+		echo "!! no /lib/modules/$KVER in the image -- KVER is stale" >&2
 		exit 1
 	}
 	[ -f "$ROOTFS/boot/dtb/$FDTFILE" ] || {
@@ -334,7 +329,7 @@ install_wifi_country() {
 }
 
 # =============================================================================
-# 5. the chroot pass: packages, the IMX708 module, the appliance cleanup, and
+# 5. the chroot pass: packages, the IMX708 check, the appliance cleanup, and
 #    an initramfs that can mount a btrfs root.
 # =============================================================================
 chroot_pass() {
@@ -350,14 +345,6 @@ chroot_pass() {
 		rm "$ROOTFS/etc/resolv.conf"
 	fi
 	cp -f /etc/resolv.conf "$ROOTFS/etc/resolv.conf"
-
-	# The driver source, fetched host-side and verified before it is compiled.
-	local msrc="$ROOTFS/usr/src/rampod-imx708"
-	rm -rf "$msrc"
-	mkdir -p "$msrc"
-	curl -fL --retry 3 -o "$msrc/imx708.c" "$IMX708_URL"
-	echo "$IMX708_SHA256  $msrc/imx708.c" | sha256sum -c -
-	echo 'obj-m += imx708.o' >"$msrc/Makefile"
 
 	echo "btrfs" >>"$ROOTFS/etc/initramfs-tools/modules"
 	# As in build-image.sh: MODULES=dep inspects the running root, which in a
@@ -375,26 +362,11 @@ chroot_pass() {
 			apt-get install -y -qq --no-install-recommends $1
 		fi
 
-		# -- IMX708: one module against the image's own kernel headers. gcc and
-		#    make are already in the image (Armbian builds its WiFi driver with
-		#    DKMS), so nothing is installed for this.
-		echo "== build imx708.ko for $kver =="
-		make -C "/usr/src/linux-headers-$kver" M=/usr/src/rampod-imx708 modules
-		install -D -m 0644 /usr/src/rampod-imx708/imx708.ko \
-			"/lib/modules/$kver/updates/imx708.ko"
-		depmod -a "$kver"
-		vm="$(modinfo -F vermagic "/lib/modules/$kver/updates/imx708.ko")"
-		echo "   vermagic: $vm"
-		case "$vm" in
-		"$kver "*) ;;
-		*)
-			echo "!! imx708.ko vermagic '$vm' does not match $kver" >&2
+		# -- IMX708: built into this kernel. Fail here if a base bump drops it.
+		grep -q '/imx708\.ko$' "/lib/modules/$kver/modules.builtin" || {
+			echo "!! the $kver kernel does not build IMX708 in" >&2
 			exit 1
-			;;
-		esac
-		# The OF alias is what autoloads it when the overlay's node appears.
-		modinfo -F alias "/lib/modules/$kver/updates/imx708.ko" | grep 'sony,imx708'
-		rm -rf /usr/src/rampod-imx708
+		}
 
 		# -- Network: NetworkManager, not netplan + networkd. The gadget profile,
 		#    the WiFi keyfile and pod-link's radio control all assume it, as on
