@@ -279,11 +279,13 @@
         state: present
       when: install_cloud_tools
 
+    # On Ubuntu 26.04 qemu-user-static is a virtual package, provided by
+    # qemu-user-binfmt, which apt will not pick by itself.
     - name: Install QEMU cross-build support
       apt:
         name:
           - binfmt-support
-          - qemu-user-static
+          - "{{ 'qemu-user-static' if ansible_facts.distribution_version is version('26.04', '<') else 'qemu-user-binfmt' }}"
         state: present
       when: install_qemu
 
