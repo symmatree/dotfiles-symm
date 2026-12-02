@@ -430,9 +430,8 @@ chroot_pass() {
 		groupadd -f --system i2c
 		groupadd -f --system gpio
 
-		# -- The timer list from the coordinator repo's
-		#    host/ansible/roles/no-scheduled-maintenance (see build-image.sh),
-		#    plus fake-hwclock's save timer, which writes the card on a schedule.
+		# -- The fleet's timer list (build-image.sh says why), plus fake-hwclock's
+		#    save timer, which writes the card on a schedule.
 		systemctl mask \
 			apt-daily.timer apt-daily-upgrade.timer \
 			man-db.timer dpkg-db-backup.timer logrotate.timer \
