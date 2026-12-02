@@ -44,9 +44,14 @@ The subvolumes (`@ @usr @var @home @data @scratch @snapshots`), ro-`/usr`, and t
 btrfs-in-initramfs regen are **identical across roles**.
 
 `ro`-`/usr` holds on the units running this image: `findmnt /usr` reports `ro` and writes are
-refused. A converge remounts it `rw` to run `apt` and cannot put it back while the system is
-running, so a box that has been converged since its last boot reads `rw` until it reboots --
-which is the last step of a converge. That is the mechanism, not a defect.
+refused. A converge remounts it `rw` and cannot put it back while the system is running, so a
+box that has been converged since its last boot reads `rw` until it reboots. That is the
+mechanism, not a defect.
+
+Packages move forward here, not on the device: `build-image.sh` runs `apt-get full-upgrade`
+before installing a role's packages, and no converge runs `apt`. To update a device in place by hand, stop its stack,
+`mount -o remount,rw /usr`, then `apt-get update` and `apt-get full-upgrade`; the next boot
+restores `ro`.
 
 Add a role by dropping a
 new `roles/<name>.env` and adding it to the matrix in `build-pi-image.yaml`.

@@ -418,7 +418,17 @@ regenerate_initramfs() {
 	# instead of being interpolated.
 	chroot "$ROOTFS" /bin/bash -euo pipefail -s "$APT_INSTALL" <<'CHROOT'
 		export DEBIAN_FRONTEND=noninteractive
+		# Translation indexes carry localized package descriptions and nothing
+		# functional; the index fetch is the slow step of an apt run on a device.
+		echo 'Acquire::Languages "none";' >/etc/apt/apt.conf.d/99-fleet-no-translations
 		apt-get update -qq
+
+		# The image is where packages move forward: no converge runs apt. Kernel and
+		# firmware included -- /boot/firmware is the bind-mounted staging dir here.
+		# Keep the image's conffiles; the fixups in this script assume them.
+		apt-get full-upgrade -y -qq \
+			-o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold
+
 		apt-get install -y -qq btrfs-progs busybox-static
 
 		# Before the purge below, so the purge simulation covers these too: a
@@ -435,8 +445,7 @@ regenerate_initramfs() {
 
 		# GUARD 1: protect what we need from a later autoremove, rather than relying
 		# on nobody running one. The mark travels with the image, so it also covers
-		# the autoremove on host/ansible/roles/bootstrap's dist_upgrade path -- which
-		# is where that role does the same thing, for the same reason.
+		# an autoremove run by hand on a device.
 		#
 		# Only packages currently marked AUTO, which is exactly the at-risk set;
 		# autoremove never touches a manual one. Marking only what is at risk avoids
@@ -478,12 +487,33 @@ regenerate_initramfs() {
 		apt-get purge -y $PURGE
 
 		# No autoremove here. Guard 1 makes one safe, but its removal set is
-		# unbounded and guard 2 does not cover it, so it is left to the converge --
-		# where the same marks apply.
-		# Nothing runs on a schedule. The list and its reasons live in the
-		# coordinator repo, host/ansible/roles/no-scheduled-maintenance, which masks
-		# these on every converge. This copy closes the window between flash and
-		# first converge. Change the list there first, then here.
+		# unbounded and guard 2 does not cover it, so it is left to whoever runs apt
+		# on a device by hand -- where the same marks apply.
+
+		# NOTHING RUNS ON A SCHEDULE. This list is the fleet's; build-rockchip.sh
+		# carries the same list plus its board's own.
+		#
+		# These are flight devices powered up for minutes at a time and cut at the
+		# wall. Every vendor timer here carries Persistent=true, so a missed window
+		# fires after boot: the whole backlog lands in the minutes the device is up.
+		# Observed on campod-se, on a card flashed the night before (boot ~08:16):
+		# apt-daily-upgrade ran at 08:39 (an unattended apt upgrade, which a power
+		# cut mid-dpkg leaves half-configured), fstrim at 08:48, apt-daily at 09:33,
+		# man-db at 10:00.
+		#
+		# One rule, not a curated list: masking an absent unit is legal, so it also
+		# covers timers from packages not installed yet.
+		#
+		# systemd-tmpfiles-clean.timer too. It ages files by mtime, and every boot
+		# starts on the image's build epoch until chrony steps the clock, so anything
+		# written before the step looks months old to the run at boot+15min. On
+		# 2026-10-24 it deleted campod-se's /tmp/campod_camera_status, and the panel
+		# showed a ready camera as absent (coordinator#593). /tmp is a tmpfs, emptied
+		# every boot already.
+		#
+		# MASK, not disable: a package upgrade re-applying the systemd preset undoes
+		# a disable, and a mask (a symlink to /dev/null) survives it. Debian's
+		# deb-systemd-invoke skips masked units, so postinst scripts do not error.
 		systemctl mask \
 			apt-daily.timer apt-daily-upgrade.timer \
 			man-db.timer dpkg-db-backup.timer logrotate.timer \
