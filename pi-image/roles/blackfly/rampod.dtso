@@ -5,7 +5,7 @@
 // Plain numbers rather than #include <dt-bindings/...>: the build compiles this
 // with dtc alone, no kernel tree. Each is named where it is used.
 //
-// Against the vendor kernel's rk3566-radxa-zero3.dtb (Armbian 6.1.115). Labels
+// Against the vendor kernel's rk3566-radxa-zero3.dtb (Armbian 6.1.172). Labels
 // (&usbdrd_dwc3, &fiq_debugger, &gmac1, &gpu, &gpio1, &pinctrl, &pcfg_pull_none)
 // are that
 // tree's, read from its __symbols__.

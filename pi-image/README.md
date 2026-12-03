@@ -68,10 +68,10 @@ new `roles/<name>.env` and adding it to the matrix in `build-pi-image.yaml`.
 | `.github/workflows/build-pi-image.yaml` | run `build-image.sh` -> upload the compressed `.img` on `ubuntu-24.04-arm`, per role. | done |
 | mmdebstrap rootfs config + genimage | the scratch build path | **TODO** |
 
-Pinned upstream: `2026-09-15-raspios-trixie-arm64-lite.img.xz` (sha256 `cdf4f3bf...27e5`), the
-current Lite arm64 release. Bump URL+date+sha together in `build-image.sh` -- and move
-`containers/campod-camera`'s `RPI_SUITE` in the same window, since the container installs
-libcamera from the same Pi archive suite as the host.
+The pinned upstream images are in `build-image.sh` (Raspberry Pi OS Lite) and
+`build-rockchip.sh` (Armbian). Bump URL, date and sha together -- and when the Pi OS suite
+changes, move `containers/campod-camera`'s `RPI_SUITE` in the same window, since the
+container installs libcamera from the same Pi archive suite as the host.
 
 ## Status -- boots on all three roles
 
