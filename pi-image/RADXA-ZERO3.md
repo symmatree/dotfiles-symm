@@ -10,7 +10,8 @@ put together is in coordinator's
 [docs/blackfly.md](https://github.com/symmatree/coordinator/blob/main/docs/blackfly.md), and
 the camera in
 [docs/rekon10/flir-blackfly-s.md](https://github.com/symmatree/coordinator/blob/main/docs/rekon10/flir-blackfly-s.md).
-A Radxa unit with a Pi-style MIPI module (most likely Arducam IMX708) would be another role.
+blackfly also carries a B0310 (IMX708) on the CSI ribbon, `rampod-imx708` in `roles/blackfly.env`,
+as the bench unit for a Radxa campod; a Radxa campod would be its own role.
 Written first on 2026-10-21 as a plan before any board arrived; facts measured on blackfly
 since then say so.
 
@@ -123,8 +124,10 @@ on -- `mipi-csi2`, `csi2-dphy0..2`, `rkcif@fdfe0000` with `rkcif_mipi_lvds`, and
 Measured, the vendor image's overlays: `radxa-zero3-rpi-camera-v1.3` (OV5647) and
 `radxa-zero3-rpi-camera-v2` (IMX219) ship for this board. There is none for IMX708 on this
 board; `recomputer-rk3576-devkit-cam0-rpi-v3` and the rk3588 equivalents ("Raspberry Pi Camera
-v3 (IMX708) pipeline") ship for other Rockchip boards. Inferred: an IMX708 overlay for this
-board is the zero3 IMX219 overlay with the sensor node taken from one of those.
+v3 (IMX708) pipeline") ship for other Rockchip boards. Ours is `roles/blackfly/rampod-imx708.dtso`:
+the zero3 IMX219 overlay with the sensor node swapped. Measured, CI: it applies to the 26.11.3
+board dtb and the sensor node reads `compatible = sony,imx708`. Open: whether the sensor
+probes on the board.
 
 Read, a [Radxa forum thread](https://forum.radxa.com/t/imx290-imx519-imx708-imx477-on-zero-3w/31353),
 Aug-Sep 2026, on a Zero 3W:
@@ -135,8 +138,8 @@ Aug-Sep 2026, on a Zero 3W:
 - Image quality comes from Rockchip's ISP tuning (`rkaiq` IQ files, one per sensor); the
   poster's were made for the Rock 5B/5C.
 
-Inferred: none of this is libcamera / picamera2, which today's campod `capture.py` is built
-on, so the capture code does not carry over as is. The replacement is flight-platform's.
+Inferred: none of this is libcamera, which the campod's `campod-capture` is built on, so the
+capture code does not carry over as is. The replacement is flight-platform's.
 
 ## The USB3 port (J9)
 
