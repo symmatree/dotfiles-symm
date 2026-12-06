@@ -15,6 +15,16 @@ Instead: name the question before answering. Settle the mechanism silently and s
 the reply on what was asked. When pointed at a document, compare the plan to it
 honestly, including where the plan departs from it.
 
+## Times in Eastern
+
+The agent kept naming runs and events in UTC -- "the 04:00 run", "21:01:10Z" -- and
+wrote a flight's regime table in UTC. Seth: "it's annoying as hell when you say 'the
+0400 run' and I have to try to remember the conversion instead of thinking about the
+actual point." UTC is for system clocks, not for talking to people.
+
+Instead: convert before writing. "The 11 pm nightly", "armed at 4:01 pm". Where a log
+line or a filename carries the UTC stamp and that stamp is the point, give both.
+
 ## State findings flatly
 
 The agent reported Seth's own house wiring in a revelatory register ("**All** Z-Wave

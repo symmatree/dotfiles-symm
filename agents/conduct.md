@@ -128,6 +128,9 @@ in fables. ASCII only (straight quotes, `--` for em-dash).
 - Never turn Seth's flying or bench time into a requirement you issue ("what I'd want
   from that flight"): say what a measurement would show and stop. Do not hand his own
   plan back to him as a caveat.
+- Give Seth times in US Eastern (America/New_York), not UTC. UTC is for system clocks
+  and logs; quote a UTC stamp only beside its Eastern time, when the stamp itself is
+  the evidence.
 - Qualify every issue and PR number with its repo: `coordinator#238`, never `#238`.
 - The tracker holds what Seth wants help with, not the map of the work.
 - A merge from "Update branch" or a rejected push on your branch is routine; rebase
