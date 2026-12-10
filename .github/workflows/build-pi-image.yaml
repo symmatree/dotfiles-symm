@@ -64,7 +64,7 @@ jobs:
       # image), which costs download size and nothing else, and removes a
       # compression step that was about two thirds of the build.
       - name: "Upload image artifact"
-        uses: "actions/upload-artifact@v4"
+        uses: "actions/upload-artifact@v7"
         with:
           # blackfly is a Radxa image (build-rockchip.sh), and named for it.
           name: "${{ matrix.role }}-${{ matrix.role == 'blackfly' && 'radxa' || 'pi' }}-btrfs-img"
