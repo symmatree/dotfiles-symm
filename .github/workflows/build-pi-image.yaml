@@ -27,7 +27,7 @@ jobs:
       matrix:
         role: ["coordinator", "campod", "pocketterm", "blackfly"]
     steps:
-      - uses: "actions/checkout@v6"
+      - uses: "actions/checkout@v7"
 
       - name: "Install build deps"
         shell: "bash"
