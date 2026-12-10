@@ -1,0 +1,12 @@
+# actionlint's built-in lists lag GitHub: as of v1.7.12 it knows neither the Ubuntu
+# 26.04 runners (rhysd/actionlint#682) nor create-github-app-token v3's client-id
+# input, which replaces the deprecated app-id.
+self-hosted-runner:
+  labels:
+    - ubuntu-26.04
+    - ubuntu-26.04-arm
+paths:
+  .github/workflows/renovate.yaml:
+    ignore:
+      - 'missing input "app-id" which is required by action "actions/create-github-app-token@v3"'
+      - 'input "client-id" is not defined in action "actions/create-github-app-token@v3"'

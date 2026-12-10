@@ -23,3 +23,6 @@ does not (one on claude.ai/code, say) should read it first.
 - `pre-commit run --all-files` is the check CI runs (`.github/workflows/pre-commit.yaml`).
   The `shellcheck` hook needs `shellcheck` installed locally.
 - `build-pi-image` runs on pushes touching `pi-image/`.
+- Renovate opens dependency PRs nightly (`renovate.json5`,
+  `.github/workflows/renovate.yaml`); the setup is described in tiles'
+  `docs/renovate.md`.
