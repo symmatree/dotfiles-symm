@@ -6,7 +6,7 @@
 [all]
 
 # FC serial link for coordinator-mavlink. The router talks to the flight
-# controller over the primary UART (GPIO14/15) at 1.5 Mbaud, which needs the
+# controller over the primary UART (GPIO14/15) at 3 Mbaud, which needs the
 # PL011 (ttyAMA0) rather than the mini-UART -- disable-bt remaps
 # /dev/serial0 -> /dev/ttyAMA0 and frees a stable high-baud port, trading away
 # onboard Bluetooth.
