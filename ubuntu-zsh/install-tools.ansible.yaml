@@ -16,7 +16,8 @@
     install_k8s_tools: true     # kubectl, kubectx
     install_cloud_tools: true   # gcloud, terraform, mimirtool, 1password-cli
     install_qemu: true          # qemu-user-static + binfmt-support (not needed on ARM host)
-    install_notebook_tools: true  # texlive, playwright, nbconvert[webpdf], folium
+    install_notebook_tools: true  # papermill, pymavlink, folium and the like
+    install_pdf_rendering: true   # with notebook tools: texlive, nbconvert[webpdf], Playwright's Chromium
     install_docker: true        # Docker Engine + CLI from Docker's apt repo
     install_brew: true          # Homebrew + brew-only tools; unsupported on Linux arm64
     install_kicad: true         # KiCad 10 (kicad-cli, symbols, footprints) from the KiCad PPA
@@ -307,7 +308,7 @@
           - texlive-plain-generic
           - texlive-xetex
         state: present
-      when: install_notebook_tools
+      when: install_notebook_tools and install_pdf_rendering
 
     - name: Install Docker Engine packages
       apt:
@@ -404,22 +405,28 @@
           - pyserial
           # Kubernetes Python client for cluster health notebooks.
           - kubernetes
-          # PDF export via headless Chromium (playwright provides the browser).
-          - nbconvert[webpdf]
           # Interactive map tiles in flight analysis notebooks.
           - folium
         state: present
       when: install_notebook_tools
 
+    - name: Install notebook PDF export (nbconvert webpdf)
+      pip:
+        name:
+          # PDF export via headless Chromium (playwright provides the browser).
+          - nbconvert[webpdf]
+        state: present
+      when: install_notebook_tools and install_pdf_rendering
+
     - name: Install Playwright browsers for webpdf export
       shell: python3 -m playwright install --with-deps chromium
       environment:
         PLAYWRIGHT_BROWSERS_PATH: /opt/playwright-browsers
-      when: install_notebook_tools
+      when: install_notebook_tools and install_pdf_rendering
 
     - name: Allow all users to read/execute Playwright browsers
       shell: chmod -R o+rx /opt/playwright-browsers
-      when: install_notebook_tools
+      when: install_notebook_tools and install_pdf_rendering
 
     # Brew installs the mikefarah yq below, but a host provisioned before that
     # existed can still carry apt's python-yq, which then answers for `yq`
