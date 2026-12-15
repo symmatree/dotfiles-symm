@@ -399,6 +399,9 @@
           - papermill
           # Ardupilot .bin log parsing for flight analysis notebooks.
           - pymavlink
+          # pymavlink's serial transport: coordinator-mavlink's router and its test_router.py
+          # open a serial port (a pty in the test) through it.
+          - pyserial
           # Kubernetes Python client for cluster health notebooks.
           - kubernetes
           # PDF export via headless Chromium (playwright provides the browser).
