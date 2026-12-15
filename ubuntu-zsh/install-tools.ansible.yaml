@@ -4,7 +4,8 @@
   become: yes
   vars:
     golang_version: "1.26.4"
-    kubernetes_minor: "v1.32"
+    # The cluster's Kubernetes minor (tiles tf/nodes/terraform.tfvars, kubernetes_version).
+    kubernetes_minor: "v1.37"
     # Pinned to the tiles CI helm (azure/setup-helm default in
     # .github/actions/helm-setup) so local chart renders are byte-identical.
     # Bump in lockstep with that. See dotfiles-symm#10 / tiles#589.
@@ -63,6 +64,17 @@
           - /
         state: present
         enabled: true
+    # Google's cloud-sdk repo also has a kubectl, with an epoch (1:594...), that bundles six
+    # kubectl versions (about 345 MiB); without this apt prefers it over this repo's single binary.
+    # Above 1000 so a host that already has Google's moves to this one at its next upgrade.
+    - name: Prefer the Kubernetes repo's kubectl over Google's
+      copy:
+        dest: /etc/apt/preferences.d/kubectl
+        mode: "0644"
+        content: |
+          Package: kubectl
+          Pin: release l=isv:kubernetes:core:stable:{{ kubernetes_minor }}
+          Pin-Priority: 1001
     - name: 1Password repository
       deb822_repository:
         name: 1password
