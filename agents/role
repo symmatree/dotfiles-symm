@@ -45,8 +45,16 @@ sync_main() {
 		echo "role: $r did not fast-forward to origin/main" >&2
 }
 
+# Install the repo's pre-commit hook, so a commit runs the checks CI runs.
+install_hooks() {
+	local r=$ws/$1
+	[ -f "$r/.pre-commit-config.yaml" ] || return 0
+	(cd "$r" && pre-commit install >/dev/null)
+}
+
 clone_if_missing "$home_repo"
 sync_main "$home_repo"
+install_hooks "$home_repo"
 
 pkg_dir=$ws/$home_repo/agents
 [ -d "$pkg_dir/$role" ] || {
@@ -60,6 +68,7 @@ for r in dotfiles-symm "${repos[@]}"; do
 	[ "$r" = "$home_repo" ] && continue
 	clone_if_missing "$r"
 	sync_main "$r"
+	install_hooks "$r"
 done
 
 stow --no-folding --ignore='^repos$' -d "$pkg_dir" -t "$ws" -R "$role"
