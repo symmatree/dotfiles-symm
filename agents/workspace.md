@@ -10,6 +10,9 @@ yours alone.
 - **Start from main.** `role` switches every checkout to `main` and fast-forwards it
   at launch, but leaves a checkout with uncommitted changes as it is. Commit and
   push before you stop.
+- **Commits run the repo's checks.** `role` installs the pre-commit hook in every
+  checkout with a `.pre-commit-config.yaml`, so a commit runs what CI's pre-commit
+  runs.
 - **Sync often.** Other roles work on the same repos. Fetch and rebase on
   `origin/main` before starting a change and before pushing.
 - **Return to main when a PR is done.** Check out `main` and pull once your PR
