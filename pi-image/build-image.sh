@@ -30,8 +30,8 @@ set -euo pipefail
 # libcamera from the same Pi archive suite as the host, so the two have to match.
 # If this moves, containers/campod-camera's RPI_SUITE moves in the same window
 # (coordinator#219).
-RPIOS_URL="https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-12-02/2026-12-02-raspios-trixie-arm64-lite.img.xz"
-RPIOS_SHA256="db6f7b912393afd695b9488a6a78c61e891cd6af5bc4c00c0b394c6c6afd95eb"
+RPIOS_URL="https://downloads.raspberrypi.com/raspios_lite_arm64/images/raspios_lite_arm64-2026-12-18/2026-12-18-raspios-trixie-arm64-lite.img.xz"
+RPIOS_SHA256="f825dceb1d0e3429b920a51cd21fb41a20d806e1f4c13290830c320729cc9ccf"
 
 # ---- paths -------------------------------------------------------------------
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
