@@ -14,7 +14,7 @@ This doc ends where that one starts.
 ```
 git push
   -> .github/workflows/build-pi-image.yaml        matrix: coordinator, campod, pocketterm
-     -> pi-image/build-image.sh <role>            on ubuntu-24.04-arm, as root
+     -> pi-image/build-image.sh <role>            on ubuntu-26.04-arm, as root
         -> downloads the pinned vendor image, sha-verified
         -> re-lays its rootfs into btrfs subvolumes (assemble-btrfs.sh)
         -> fixes up the boot config, writes the manifest, regenerates the initramfs
