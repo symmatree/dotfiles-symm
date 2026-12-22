@@ -18,7 +18,7 @@
 # directory of the root.
 #
 # WHERE THIS RUNS: as build-image.sh -- an arm64 host with a btrfs-capable kernel
-# (CI: ubuntu-24.04-arm), as root. The rootfs is chrooted natively.
+# (CI: ubuntu-26.04-arm), as root. The rootfs is chrooted natively.
 #
 # Usage:
 #   sudo ./build-rockchip.sh ROLE [OUT_IMG]
@@ -449,7 +449,10 @@ CHROOT
 		echo "!! uInitrd-$KVER was not regenerated" >&2
 		exit 1
 	}
-	if chroot "$ROOTFS" lsinitramfs "/boot/initrd.img-$KVER" | grep -q '/btrfs\.ko'; then
+	# Captured whole, not piped into grep -q: see the same check in build-image.sh.
+	local listing
+	listing=$(chroot "$ROOTFS" lsinitramfs "/boot/initrd.img-$KVER")
+	if grep -q '/btrfs\.ko' <<<"$listing"; then
 		echo "   initrd.img-$KVER carries btrfs"
 	else
 		echo "!! initrd.img-$KVER has NO btrfs module -- boot WILL fail" >&2

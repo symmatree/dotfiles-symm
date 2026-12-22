@@ -324,7 +324,7 @@ board difference as a knob rather than a copy. Read: the MAC derivation hashes t
 **Now, with no board (de-risking):**
 
 1. Add `roles/rampod.env` and a Rockchip branch of `build-image.sh` that does steps 1-12,
-   and build it in CI on `ubuntu-24.04-arm` next to the Pi roles. Everything up to booting is
+   and build it in CI on `ubuntu-26.04-arm` next to the Pi roles. Everything up to booting is
    checkable offline: GPT, loader bytes, btrfs in the initramfs, `armbianEnv.txt`, the IMX708
    module present, the overlays applying with `fdtoverlay` against `rk3566-radxa-zero3.dtb`.
 2. Write the `.dtso` and the IMX708 overlay, and test them with `fdtoverlay` plus `dtc -I dtb`

@@ -9,7 +9,7 @@
 # after which the boot config is fixed up to mount a btrfs-subvol root.
 #
 # WHERE THIS RUNS: an arm64 host with a btrfs-capable kernel (CI:
-# ubuntu-24.04-arm), as root -- loop, mount and mkfs are all required. arm64
+# ubuntu-26.04-arm), as root -- loop, mount and mkfs are all required. arm64
 # matters because the RPi userland is arm64: the rootfs can be chrooted NATIVELY,
 # with no qemu-user, which is what makes the offline initramfs rebuild possible.
 #
@@ -566,10 +566,14 @@ CHROOT
 	ls -l "${initrds[@]}"
 
 	# lsinitramfs from inside the chroot: the target's own initramfs-tools, and
-	# whatever compression it used on the module (.ko.xz today).
-	local ird
+	# whatever compression it used on the module (.ko.xz today). The listing is
+	# captured whole, so a failed unpack stops here with its own error. Piped into
+	# grep -q, grep's early exit killed the decompressor and pipefail read that as
+	# no module.
+	local ird listing
 	for ird in "${initrds[@]}"; do
-		if chroot "$ROOTFS" lsinitramfs "/boot/firmware/${ird##*/}" | grep -q '/btrfs\.ko'; then
+		listing=$(chroot "$ROOTFS" lsinitramfs "/boot/firmware/${ird##*/}")
+		if grep -q '/btrfs\.ko' <<<"$listing"; then
 			echo "   ${ird##*/}: carries btrfs"
 		else
 			echo "!! ${ird##*/} has NO btrfs module -- boot WILL fail" >&2
