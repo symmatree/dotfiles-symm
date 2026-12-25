@@ -52,6 +52,9 @@
           - lsb-release
           # Needed for deb822_repository to work.
           - python3-debian
+          # The pip module, and the notebook venv on an externally managed Python.
+          - python3-pip
+          - python3-venv
           - wget
         state: present
         update_cache: yes
@@ -405,11 +408,27 @@
         state: present
       when: install_brew
 
+    # Ubuntu 26.04's /usr/bin/python3 is externally managed (PEP 668): pip as root refuses it.
+    # There the notebook packages go in a venv in the invoking user's home, ~/.venv, put on
+    # PATH by the stowed .zshrc. The notebook image's python3 is conda's, which is not
+    # externally managed, so it keeps the plain pip install into that environment.
+    - name: Check whether the system Python is externally managed
+      shell: python3 -c 'import os, sysconfig; print(os.path.exists(os.path.join(sysconfig.get_path("stdlib"), "EXTERNALLY-MANAGED")))'
+      register: python_externally_managed
+      changed_when: false
+      when: install_notebook_tools
+    - set_fact:
+        notebook_venv: "{{ lookup('env', 'HOME') + '/.venv' if python_externally_managed.stdout == 'True' else '' }}"
+      when: install_notebook_tools
+
     - name: Install notebook analysis Python packages
+      become: "{{ notebook_venv == '' }}"
       pip:
         name:
           # Offline notebook execution and parameter injection.
           - papermill
+          # The python3 kernel papermill runs notebooks on, inside the venv.
+          - ipykernel
           # Ardupilot .bin log parsing for flight analysis notebooks.
           - pymavlink
           # pymavlink's serial transport: coordinator-mavlink's router and its test_router.py
@@ -420,25 +439,40 @@
           # Interactive map tiles in flight analysis notebooks.
           - folium
         state: present
+        virtualenv: "{{ notebook_venv or omit }}"
+        virtualenv_command: python3 -m venv
       when: install_notebook_tools
 
     - name: Install notebook PDF export (nbconvert webpdf)
+      become: "{{ notebook_venv == '' }}"
       pip:
         name:
           # PDF export via headless Chromium (playwright provides the browser).
           - nbconvert[webpdf]
         state: present
+        virtualenv: "{{ notebook_venv or omit }}"
+        virtualenv_command: python3 -m venv
       when: install_notebook_tools and install_pdf_rendering
 
     - name: Install Playwright browsers for webpdf export
       shell: python3 -m playwright install --with-deps chromium
       environment:
         PLAYWRIGHT_BROWSERS_PATH: /opt/playwright-browsers
-      when: install_notebook_tools and install_pdf_rendering
+      when: install_notebook_tools and install_pdf_rendering and notebook_venv == ''
 
     - name: Allow all users to read/execute Playwright browsers
       shell: chmod -R o+rx /opt/playwright-browsers
-      when: install_notebook_tools and install_pdf_rendering
+      when: install_notebook_tools and install_pdf_rendering and notebook_venv == ''
+
+    # With a venv: Chromium's apt dependencies as root, the browser itself as the user, into
+    # Playwright's default ~/.cache/ms-playwright, where the venv's playwright looks for it.
+    - name: Install Playwright's system dependencies for the venv
+      command: "{{ notebook_venv }}/bin/python -m playwright install-deps chromium"
+      when: install_notebook_tools and install_pdf_rendering and notebook_venv != ''
+    - name: Install Playwright's Chromium for the venv
+      become: false
+      command: "{{ notebook_venv }}/bin/python -m playwright install chromium"
+      when: install_notebook_tools and install_pdf_rendering and notebook_venv != ''
 
     # Brew installs the mikefarah yq below, but a host provisioned before that
     # existed can still carry apt's python-yq, which then answers for `yq`
