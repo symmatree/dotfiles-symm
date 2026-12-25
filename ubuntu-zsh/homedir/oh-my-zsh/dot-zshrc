@@ -46,3 +46,8 @@ set -o pipefail
 
 # Created by `pipx` on 2026-04-19 00:12:22 (portable: was hardcoded to a WSL user home)
 export PATH="$PATH:$HOME/.local/bin"
+# Notebook Python packages, on hosts whose system Python is externally managed
+# (install-tools.ansible.yaml).
+if [ -d "$HOME/.venv/bin" ]; then
+  export PATH="$HOME/.venv/bin:$PATH"
+fi
