@@ -1,4 +1,4 @@
-# --- Coordinator (Pi 4B) role additions ---
+# --- Coordinator (Pi 4B or Pi 5) role additions ---
 # Appended verbatim to config.txt by pi-image/build-image.sh. The explicit [all]
 # header is load-bearing: a vendor config.txt can end inside a conditional
 # section, which would make every line below silently inert. Forcing [all] makes
@@ -6,11 +6,9 @@
 [all]
 
 # FC serial link for coordinator-mavlink. The router talks to the flight
-# controller over the primary UART (GPIO14/15) at 3 Mbaud, which needs the
-# PL011 (ttyAMA0) rather than the mini-UART -- disable-bt remaps
-# /dev/serial0 -> /dev/ttyAMA0 and frees a stable high-baud port, trading away
-# onboard Bluetooth.
-enable_uart=1
+# controller over UART0 on GPIO14/15 at 3 Mbaud, as /dev/ttyAMA0, on either
+# board; the [pi4] and [pi5] sections below say how each gets it there.
+# disable-bt turns off onboard Bluetooth on both.
 dtoverlay=disable-bt
 
 # On-board ARM I2C bus (i2c-1, GPIO2/3) for the front-panel display
@@ -20,9 +18,9 @@ dtparam=i2c_arm=on
 
 # SPI, for the DS3234 RTC on the PPS distribution board (coordinator#11). CE0 is
 # its chip select; dtparam=spi=on brings up spi0 and both spidev children, so
-# /dev/spidev0.0 and 0.1 appear (bcm2711-rpi-4-b.dts declares spidev@0 and
-# spidev@1 under &spi0; bcm270x-rpi.dtsi defines the param as the controller's
-# status).
+# /dev/spidev0.0 and 0.1 appear (on the Pi 4, bcm2711-rpi-4-b.dts declares
+# spidev@0 and spidev@1 under &spi0; bcm270x-rpi.dtsi defines the param as the
+# controller's status).
 #
 # NOT dtoverlay=spi-rtc,ds3234. That binds rtc-ds3232, whose probe sets INTCN and
 # so switches the DS3234's INT/SQW pin from square wave to alarm output -- it
@@ -50,3 +48,21 @@ dtparam=spi=on
 # Harmless before the board is fitted -- pps-gpio on an unconnected pin presents
 # /dev/pps0 and no pulses, which is a quiet device rather than an error.
 dtoverlay=pps-gpio,gpiopin=24,assert_falling_edge=1
+
+# The FC UART, per board. [pi4] also matches the 400 and CM4, [pi5] the 500 and
+# CM5 (the firmware's conditional filters).
+#
+# Pi 4: UART0 (the PL011) is wired to Bluetooth by default; disable-bt above
+# restores it to GPIO14/15 as ttyAMA0, and enable_uart=1 enables the primary UART.
+[pi4]
+enable_uart=1
+
+# Pi 5: UART0 on GPIO14/15 comes from RP1 and is disabled by default; uart0-pi5
+# enables it as ttyAMA0. No enable_uart here: on a Pi 5 with no cable in the
+# debug header it routes kernel logging to GPIO14/15, which is the FC link
+# (Raspberry Pi documentation, configuration/interfaces.adoc).
+[pi5]
+dtoverlay=uart0-pi5
+
+# Back to unconditional, for anything appended after this file.
+[all]
